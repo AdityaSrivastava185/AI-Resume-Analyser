@@ -37,7 +37,7 @@ const FileUploader = ({ onFileSelect }: FileUploaderProps) => {
     };
 
     return (
-        <div className="w-full gradient-border">
+        <div className="w-full border border-border border-dashed rounded-xl p-7">
             <div {...getRootProps()}>
                 <input {...getInputProps()} />
 
@@ -83,18 +83,18 @@ const FileUploader = ({ onFileSelect }: FileUploaderProps) => {
                                 <img
                                     src="/icons/info.svg"
                                     alt="upload"
-                                    className="size-20"
+                                    className="size-10"
                                 />
                             </div>
 
-                            <p className="text-lg text-gray-500">
+                            <p className="text-sm text-gray-500 text-center">
                                 <span className="font-semibold">
                                     Click to upload
                                 </span>{' '}
                                 or drag and drop
                             </p>
 
-                            <p className="text-lg text-gray-500">
+                            <p className="text-sm text-gray-500 text-center">
                                 PDF (max {formatSize(maxFileSize)})
                             </p>
                         </div>

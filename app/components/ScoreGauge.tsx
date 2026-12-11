@@ -33,7 +33,8 @@ const ScoreGauge = ({ score = 75 }: { score: number }) => {
                     <path
                         d="M10,50 A40,40 0 0,1 90,50"
                         fill="none"
-                        stroke="#e5e7eb"
+                        stroke="currentColor"
+                        className="text-muted-foreground/20"
                         strokeWidth="10"
                         strokeLinecap="round"
                     />

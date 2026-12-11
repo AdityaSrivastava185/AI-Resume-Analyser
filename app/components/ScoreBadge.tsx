@@ -7,13 +7,13 @@ const ScoreBadge: React.FC<ScoreBadgeProps> = ({ score }) => {
   let badgeText = '';
 
   if (score > 70) {
-    badgeColor = 'bg-badge-green text-green-600';
+    badgeColor = 'bg-green-500/15 text-green-500';
     badgeText = 'Strong';
   } else if (score > 49) {
-    badgeColor = 'bg-badge-yellow text-yellow-600';
+    badgeColor = 'bg-yellow-500/15 text-yellow-500';
     badgeText = 'Good Start';
   } else {
-    badgeColor = 'bg-badge-red text-red-600';
+    badgeColor = 'bg-red-500/15 text-red-500';
     badgeText = 'Needs Work';
   }
 

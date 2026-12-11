@@ -10,12 +10,12 @@ const ScoreBadge = ({ score }: { score: number }) => {
   return (
       <div
           className={cn(
-              "flex flex-row gap-1 items-center px-2 py-0.5 rounded-[96px]",
+              "flex flex-row gap-1 items-center px-2 py-0.5 rounded-full",
               score > 69
-                  ? "bg-badge-green"
+                  ? "bg-green-500/15"
                   : score > 39
-                      ? "bg-badge-yellow"
-                      : "bg-badge-red"
+                      ? "bg-yellow-500/15"
+                      : "bg-red-500/15"
           )}
       >
         <img
@@ -27,10 +27,10 @@ const ScoreBadge = ({ score }: { score: number }) => {
             className={cn(
                 "text-sm font-medium",
                 score > 69
-                    ? "text-badge-green-text"
+                    ? "text-green-500"
                     : score > 39
-                        ? "text-badge-yellow-text"
-                        : "text-badge-red-text"
+                        ? "text-yellow-500"
+                        : "text-red-500"
             )}
         >
           {score}/100
@@ -61,7 +61,7 @@ const CategoryContent = ({
 }) => {
   return (
       <div className="flex flex-col gap-4 items-center w-full">
-        <div className="bg-gray-50 w-full rounded-lg px-5 py-4 grid grid-cols-2 gap-4">
+        <div className="bg-muted/40 w-full rounded-lg px-5 py-4 grid grid-cols-2 gap-4">
           {tips.map((tip, index) => (
               <div className="flex flex-row gap-2 items-center" key={index}>
                 <img
@@ -71,7 +71,7 @@ const CategoryContent = ({
                     alt="score"
                     className="size-5"
                 />
-                <p className="text-xl text-gray-500 ">{tip.tip}</p>
+                <p className="text-base text-muted-foreground">{tip.tip}</p>
               </div>
           ))}
         </div>
@@ -80,10 +80,10 @@ const CategoryContent = ({
               <div
                   key={index + tip.tip}
                   className={cn(
-                      "flex flex-col gap-2 rounded-2xl p-4",
+                      "flex flex-col gap-2 rounded-lg p-4",
                       tip.type === "good"
-                          ? "bg-green-50 border border-green-200 text-green-700"
-                          : "bg-yellow-50 border border-yellow-200 text-yellow-700"
+                          ? "bg-green-500/10 border border-green-500/20"
+                          : "bg-yellow-500/10 border border-yellow-500/20"
                   )}
               >
                 <div className="flex flex-row gap-2 items-center">
@@ -96,9 +96,18 @@ const CategoryContent = ({
                       alt="score"
                       className="size-5"
                   />
-                  <p className="text-xl font-semibold">{tip.tip}</p>
+                  <p
+                      className={cn(
+                          "text-base font-semibold",
+                          tip.type === "good"
+                              ? "text-green-500"
+                              : "text-yellow-500"
+                      )}
+                  >
+                    {tip.tip}
+                  </p>
                 </div>
-                <p>{tip.explanation}</p>
+                <p className="text-sm text-muted-foreground">{tip.explanation}</p>
               </div>
           ))}
         </div>
